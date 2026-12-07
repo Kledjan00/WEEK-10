@@ -1,0 +1,69 @@
+/* ---------- due colonne: elenco libri a sinistra, recensioni a destra ---------- */
+/* (in JSX non ci sono spazi tra i due div, quindi con inline-block stanno sulla stessa riga) */
+.colonna-libri,
+.colonna-recensioni {
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .colonna-libri {
+    width: 66%;
+    padding-right: 24px;
+  }
+
+  .colonna-recensioni {
+    width: 33%;
+  }
+
+  /* l'elenco scorre dentro il suo riquadro: così le recensioni restano sempre in vista */
+  .elenco-libri {
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+}
+
+/* ---------- libri ---------- */
+/* mobile: 2 copertine per riga */
+.libro-box {
+  display: inline-block;
+  vertical-align: top;
+  width: calc(100% / 2);
+  padding: 6px;
+}
+
+/* da tablet in su: 3 per riga */
+@media (min-width: 768px) {
+  .libro-box {
+    width: calc(100% / 3);
+  }
+}
+
+.libro-bottone {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 3px solid transparent;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.libro-copertina {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.libro-titolo {
+  display: block;
+  padding: 8px 4px;
+  font-size: 0.9rem;
+}
+
+/* il libro selezionato ha il bordo rosso */
+.libro-selezionato {
+  border-color: #dc3545;
+}
